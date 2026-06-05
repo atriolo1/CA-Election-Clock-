@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Election Results</title>
+
+<style>
+    :root {
+        --navy: #0b1f4d;
+        --red: #c62828;
+        --white: #ffffff;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, var(--navy), #183a8f);
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--white);
+    }
+
+    .container {
+        text-align: center;
+        padding: 40px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.08);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        color: var(--red);
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+
+    .timer {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .unit {
+        background: var(--white);
+        color: var(--navy);
+        min-width: 120px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--red);
+    }
+
+    .label {
+        margin-top: 5px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>California Election Results</h1>
+
+    <div class="timer">
+        <div class="unit">
+            <div id="days" class="value">0</div>
+            <div class="label">Days</div>
+        </div>
+
+        <div class="unit">
+            <div id="hours" class="value">0</div>
+            <div class="label">Hours</div>
+        </div>
+
+        <div class="unit">
+            <div id="minutes" class="value">0</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="unit">
+            <div id="seconds" class="value">0</div>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const startDate = new Date("2026-06-02T00:00:00");
+
+    function updateTimer() {
+        const now = new Date();
+        let diff = now - startDate;
+
+        if (diff < 0) diff = 0;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
+        document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
+        document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
